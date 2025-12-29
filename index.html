@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Queen Puchki’s Royal Kingdom</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg1: #130724;
+            --bg2: #2b133d;
+            --accent: #f3c969;
+            --accent-soft: rgba(243, 201, 105, 0.4);
+            --accent-strong: #ff6fa4;
+            --text-main: #fdf7ff;
+            --text-muted: #d6c7ff;
+            --card-bg: rgba(17, 10, 38, 0.9);
+            --shadow-gold: 0 0 20px rgba(243, 201, 105, 0.6);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Quicksand', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: radial-gradient(circle at top, var(--bg2) 0, var(--bg1) 55%, #05010a 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Floating background sparkles */
+        .sparkles {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.7;
+        }
+
+        .sparkles span {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 50%;
+            box-shadow:
+                    0 0 12px rgba(243, 201, 105, 0.9),
+                    0 0 25px rgba(255, 111, 164, 0.9);
+            animation: floatSparkle 12s linear infinite;
+        }
+
+        @keyframes floatSparkle {
+            0% { transform: translateY(100vh) scale(0.8); opacity: 0; }
+            15% { opacity: 1; }
+            85% { opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.1); opacity: 0; }
+        }
+
+        /* Layout & cards */
+        .page-wrap {
+            position: relative;
+            z-index: 1;
+            max-width: 1050px;
+            margin: 0 auto;
+            padding: 20px 16px 60px;
+        }
+
+        section {
+            margin: 40px 0;
+        }
+
+        .card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.02), rgba(243, 201, 105, 0.03));
+            border-radius: 22px;
+            padding: 24px 22px;
+            border: 1px solid rgba(243, 201, 105, 0.35);
+            box-shadow:
+                0 0 0 1px rgba(255, 255, 255, 0.02),
+                0 18px 40px rgba(6, 0, 28, 0.9);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            inset: -60%;
+            background:
+                    radial-gradient(circle at 10% 0%, rgba(243, 201, 105, 0.12), transparent 60%),
+                    radial-gradient(circle at 90% 100%, rgba(255, 111, 164, 0.15), transparent 55%);
+            opacity: 0.8;
+            mix-blend-mode: screen;
+            z-index: -1;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .section-tag {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.22em;
+            color: var(--accent);
+            opacity: 0.9;
+            border-radius: 999px;
+            border: 1px solid rgba(243, 201, 105, 0.5);
+            padding: 4px 11px;
+            background: radial-gradient(circle at top left, rgba(243, 201, 105, 0.25), transparent 70%);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.4rem;
+        }
+
+        p {
+            line-height: 1.7;
+            color: var(--text-muted);
+        }
+
+        a {
+            color: var(--accent-strong);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding-top: 30px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 14px;
+            border-radius: 999px;
+            border: 1px solid rgba(243, 201, 105, 0.7);
+            background: radial-gradient(circle at top, rgba(243, 201, 105, 0.28), transparent 70%);
+            font-size: 11px;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+
+        .hero-crown {
+            font-size: 16px;
+        }
+
+        .hero h1 {
+            margin-top: 18px;
+            font-family: 'Playfair Display', serif;
+            font-weight: 800;
+            font-size: clamp(2rem, 6vw, 3rem);
+            line-height: 1.12;
+            text-shadow:
+                    0 0 16px rgba(243, 201, 105, 0.6),
+                    0 0 32px rgba(255, 111, 164, 0.5);
+        }
+
+        .hero h1 span {
+            background: linear-gradient(110deg, #ffe6a4, #ffd3ef, #f3c969);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .hero-subtitle {
+            margin-top: 12px;
+            max-width: 640px;
+            margin-inline: auto;
+            font-size: 0.98rem;
+            color: var(--text-muted);
+        }
+
+        .hero-actions {
+            margin-top: 26px;
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 11px 20px;
+            border-radius: 999px;
+            border: 1px solid rgba(243, 201, 105, 0.7);
+            background: radial-gradient(circle at top left, rgba(243, 201, 105, 0.3), rgba(255, 111, 164, 0.25));
+            color: #1c092c;
+            font-weight: 600;
+            font-size: 0.92rem;
+            cursor: pointer;
+            box-shadow:
+                0 12px 22px rgba(0, 0, 0, 0.7),
+                0 0 25px rgba(255, 111, 164, 0.8);
+            text-decoration: none;
+            overflow: hidden;
+        }
+
+        .btn span {
+            position: relative;
+            z-index: 2;
+        }
+
+        .btn::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                    120deg,
+                    rgba(255, 255, 255, 0.9),
+                    rgba(255, 255, 255, 0)
+            );
+            transform: translateX(-120%);
+            opacity: 0.7;
+        }
+
+        .btn:hover::before {
+            animation: buttonShine 650ms ease-out;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--accent);
+            border-color: rgba(243, 201, 105, 0.5);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.65);
+        }
+
+        .btn-outline:hover {
+            background: radial-gradient(circle at top left, rgba(243, 201, 105, 0.22), rgba(255, 111, 164, 0.16));
+        }
+
+        @keyframes buttonShine {
+            0% { transform: translateX(-120%); }
+            100% { transform: translateX(120%); }
+        }
+
+        .hero-scroll {
+            margin-top: 30px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .hero-scroll-indicator {
+            width: 1px;
+            height: 36px;
+            background: linear-gradient(to bottom, var(--accent), transparent);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-scroll-indicator::before {
+            content: "";
+            position: absolute;
+            inset-inline: -1px;
+            height: 12px;
+            background: var(--accent);
+            animation: scrollDot 1.2s infinite ease-in-out;
+        }
+
+        @keyframes scrollDot {
+            0% { transform: translateY(-12px); opacity: 0; }
+            30% { opacity: 1; }
+            100% { transform: translateY(32px); opacity: 0; }
+        }
+
+        /* Love letter */
+        .letter-content {
+            margin-top: 6px;
+            background: radial-gradient(circle at top, rgba(10, 5, 30, 0.9), rgba(10, 3, 25, 0.96));
+            border-radius: 18px;
+            padding: 18px 18px 8px;
+            border: 1px solid rgba(243, 201, 105, 0.25);
+            box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.7);
+            position: relative;
+        }
+
+        .letter-content::before {
+            content: "Royal Scroll";
+            position: absolute;
+            top: 10px;
+            right: 18px;
+            font-size: 0.65rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: rgba(243, 201, 105, 0.6);
+        }
+
+        .letter-body {
+            margin-top: 12px;
+            font-size: 0.96rem;
+        }
+
+        .letter-body p + p {
+            margin-top: 10px;
+        }
+
+        .letter-signoff {
+            margin-top: 16px;
+            text-align: right;
+            color: var(--accent);
+            font-style: italic;
+        }
+
+        /* Reasons cards */
+        .grid {
+            display: grid;
+            gap: 14px;
+        }
+
+        @media (min-width: 720px) {
+            .grid-3 {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            .grid-2 {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        .reason-card {
+            background: rgba(7, 3, 20, 0.93);
+            border-radius: 18px;
+            padding: 14px 14px 16px;
+            border: 1px solid rgba(243, 201, 105, 0.28);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .reason-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 30px rgba(0, 0, 0, 0.85), var(--shadow-gold);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .reason-icon {
+            font-size: 1.6rem;
+            margin-bottom: 6px;
+        }
+
+        .reason-title {
+            font-weight: 700;
+            font-size: 0.98rem;
+            margin-bottom: 4px;
+        }
+
+        .reason-text {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        /* Compliments generator */
+        .compliments-box {
+            margin-top: 14px;
+            background: rgba(7, 3, 20, 0.98);
+            border-radius: 16px;
+            padding: 12px 12px 14px;
+            border: 1px dashed rgba(243, 201, 105, 0.45);
+        }
+
+        .compliment-display {
+            margin-top: 8px;
+            font-size: 0.93rem;
+            min-height: 46px;
+            display: flex;
+            align-items: center;
+        }
+
+        .compliment-text {
+            color: #ffe7ff;
+        }
+
+        /* Timeline */
+        .timeline {
+            margin-top: 6px;
+            position: relative;
+            padding-left: 18px;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            top: 4px;
+            bottom: 10px;
+            left: 7px;
+            width: 2px;
+            background: linear-gradient(to bottom, rgba(243, 201, 105, 0.6), transparent);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 14px;
+            margin-bottom: 12px;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -3px;
+            top: 5px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--accent-strong);
+            box-shadow:
+                0 0 0 4px rgba(255, 111, 164, 0.2),
+                0 0 14px rgba(255, 111, 164, 0.8);
+        }
+
+        .timeline-label {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            color: rgba(243, 201, 105, 0.9);
+            margin-bottom: 2px;
+        }
+
+        .timeline-text {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Royal games / gems */
+        .gems-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .gem {
+            flex: 1 1 80px;
+            min-width: 80px;
+            height: 70px;
+            border-radius: 20px;
+            border: 1px solid rgba(243, 201, 105, 0.4);
+            background: radial-gradient(circle at top, rgba(255, 111, 164, 0.4), rgba(61, 19, 90, 0.95));
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            cursor: pointer;
+            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gem-icon {
+            font-size: 1.3rem;
+        }
+
+        .gem-label {
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: #ffeef8;
+        }
+
+        .gem::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), transparent, rgba(255, 255, 255, 0.5));
+            mix-blend-mode: screen;
+            opacity: 0;
+        }
+
+        .gem:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 14px 26px rgba(0, 0, 0, 0.9), 0 0 22px rgba(243, 201, 105, 0.7);
+            border-color: rgba(255, 255, 255, 0.8);
+        }
+
+        .gem:hover::before {
+            opacity: 0.7;
+        }
+
+        .gem.found {
+            background: radial-gradient(circle at top, rgba(243, 201, 105, 0.7), rgba(61, 19, 90, 1));
+            box-shadow: 0 16px 30px rgba(0, 0, 0, 1), 0 0 26px rgba(243, 201, 105, 0.9);
+        }
+
+        .gem.found .gem-icon {
+            filter: drop-shadow(0 0 10px rgba(243, 201, 105, 1));
+        }
+
+        .secret-message {
+            margin-top: 16px;
+            padding: 14px 12px;
+            border-radius: 14px;
+            border: 1px solid rgba(243, 201, 105, 0.45);
+            background: radial-gradient(circle at top, rgba(243, 201, 105, 0.18), rgba(7, 3, 20, 0.96));
+            font-size: 0.9rem;
+            opacity: 0;
+            transform: translateY(10px);
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        .secret-message.visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 30px;
+            padding: 20px 0 10px;
+            text-align: center;
+            font-size: 0.78rem;
+            color: rgba(214, 199, 255, 0.8);
+        }
+
+        footer span {
+            color: var(--accent);
+        }
+
+        /* Small screen tweaks */
+        @media (max-width: 480px) {
+            .card {
+                padding: 20px 16px;
+            }
+            .letter-content {
+                padding: 15px 14px 8px;
+            }
+            .letter-content::before {
+                font-size: 0.6rem;
+                right: 11px;
+            }
+        }
+    </style>
+</head>
+<body>
+<audio id="bgMusic" loop>
+  <source src="baby.mp3" type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio>
+<button id="musicToggle" style="position: fixed; top: 20px; right: 20px; z-index: 9999; padding: 10px 15px; background: #ff6b81; color: white; border: none; border-radius: 5px; cursor: pointer;">
+  Play Music
+</button>
+<script>
+  const music = document.getElementById('bgMusic');
+  const toggleBtn = document.getElementById('musicToggle');
+
+  let isPlaying = false;
+
+  toggleBtn.addEventListener('click', () => {
+    if (isPlaying) {
+      music.pause();
+      toggleBtn.textContent = "Play Music";
+    } else {
+      music.play();
+      toggleBtn.textContent = "Pause Music";
+    }
+    isPlaying = !isPlaying;
+  });
+
+  // Optional: autoplay music when page loads
+  // music.play();
+</script>
+<!-- Background sparkles -->
+<div class="sparkles" aria-hidden="true">
+    <!-- Random sparkles (you can add/remove for more/less) -->
+    <span style="left:5%; animation-delay:0s; animation-duration:14s;"></span>
+    <span style="left:18%; animation-delay:-3s; animation-duration:13s;"></span>
+    <span style="left:32%; animation-delay:-6s; animation-duration:15s;"></span>
+    <span style="left:48%; animation-delay:-1s; animation-duration:12s;"></span>
+    <span style="left:64%; animation-delay:-4s; animation-duration:13.5s;"></span>
+    <span style="left:79%; animation-delay:-7s; animation-duration:14.2s;"></span>
+    <span style="left:90%; animation-delay:-2s; animation-duration:11.9s;"></span>
+</div>
+
+<div class="page-wrap">
+
+    <!-- HERO -->
+    <header class="hero" id="top">
+        <div class="hero-badge">
+            <span class="hero-crown">👑</span>
+            <span>Private Royal Website For Puchki</span>
+        </div>
+        <h1>
+            Welcome to the Kingdom of<br>
+            <span>Queen Puchki’s Heart</span>
+        </h1>
+        <p class="hero-subtitle">
+            A tiny glittering palace made just for you. No tickets, no rules — only giggles,
+            royal cuteness, and way too much love from the person who can’t stop thinking about you.
+        </p>
+        <div class="hero-actions">
+            <a href="#letter" class="btn">
+                <span>👑 Read Your Royal Love Letter</span>
+            </a>
+            <a href="#games" class="btn btn-outline">
+                <span>💎 Unlock Secret Surprises</span>
+            </a>
+        </div>
+        <div class="hero-scroll">
+            <span>Scroll down, Your Highness</span>
+            <div class="hero-scroll-indicator"></div>
+        </div>
+    </header>
+
+    <!-- LOVE LETTER -->
+    <section id="letter">
+        <div class="card">
+            <div class="card-header">
+                <div class="section-tag">Royal Proclamation</div>
+            </div>
+            <div class="section-title">A Little Scroll For Her Majesty, Puchki</div>
+
+            <div class="letter-content">
+                <div class="letter-body">
+                    <p>
+                        Dear Puchki,
+                    </p>
+                    <p>
+                        If I could build you a real palace, its walls would be made of your laughter,
+                        its floors of your softness, and the throne would be reserved for the way
+                        your eyes light up when you’re happy.
+                    </p>
+                    <p>
+                        This little website is my tiny, nerdy version of that palace.
+                        Every word here is just another way of saying:
+                        you are precious, you are magical, and you are the best “my person” I could
+                        have asked for.
+                    </p>
+                    <p>
+                        When your day is heavy, I want this place to remind you:
+                        you are loved more than you realise, appreciated more than I say, and
+                        adored in every possible version of the future I imagine.
+                    </p>
+                    <p>
+                        Thank you for being my favourite notification, my calm in chaos, and
+                        my forever “I hope this never ends”.
+                    </p>
+                    <p class="letter-signoff">
+                        Forever your court jester, knight & biggest fan,<br>
+                        — [your shriyan💌]]
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REASONS I LOVE YOU -->
+    <section id="reasons">
+        <div class="card">
+            <div class="card-header">
+                <div class="section-tag">Royal Treasures</div>
+            </div>
+            <div class="section-title">Why Queen Puchki Is So Unfairly Perfect</div>
+            <p style="margin-top:8px; font-size:0.93rem;">
+                Here are just a few of the million reasons you’re my favourite human.
+                Tap on them, smile a little, and remember I mean every single word.
+            </p>
+
+            <div class="grid grid-3" style="margin-top:14px;">
+                <div class="reason-card">
+                    <div class="reason-icon">✨</div>
+                    <div class="reason-title">Your Spark</div>
+                    <div class="reason-text">
+                        Somehow you manage to make even the most boring moments feel special.
+                        You bring a whole festival of energy wherever you go.
+                    </div>
+                </div>
+
+                <div class="reason-card">
+                    <div class="reason-icon">💗</div>
+                    <div class="reason-title">Your Heart</div>
+                    <div class="reason-text">
+                        You care so deeply, sometimes more for others than yourself.
+                        That kindness is rare, and I’ll always protect it.
+                    </div>
+                </div>
+
+                <div class="reason-card">
+                    <div class="reason-icon">😄</div>
+                    <div class="reason-title">Your Laugh</div>
+                    <div class="reason-text">
+                        Your laugh is my favourite sound. 100% addictive. Zero side effects.
+                        Instant mood-lifter, even on my worst days.
+                    </div>
+                </div>
+
+                <div class="reason-card">
+                    <div class="reason-icon">🧠</div>
+                    <div class="reason-title">Your Mind</div>
+                    <div class="reason-text">
+                        The way you think, talk, overthink, dream & plan…
+                        I could listen to you for hours and still not get tired.
+                    </div>
+                </div>
+
+                <div class="reason-card">
+                    <div class="reason-icon">🤍</div>
+                    <div class="reason-title">Your Softness</div>
+                    <div class="reason-text">
+                        You act all strong & savage, but I know the soft little marshmallow
+                        hiding underneath. That contrast? Iconic.
+                    </div>
+                </div>
+
+                <div class="reason-card">
+                    <div class="reason-icon">🌙</div>
+                    <div class="reason-title">Your Presence</div>
+                    <div class="reason-text">
+                        Even when you’re not right next to me, just knowing you exist
+                        in my world makes everything feel a little safer, a little lighter.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Compliment generator -->
+            <div class="compliments-box">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                    <span style="font-size:0.84rem; color:var(--accent); letter-spacing:0.16em; text-transform:uppercase;">
+                        Tap For Instant Validation
+                    </span>
+                    <button class="btn btn-outline" id="complimentBtn" style="padding:6px 12px; font-size:0.8rem; box-shadow:none;">
+                        <span>💌 New Compliment</span>
+                    </button>
+                </div>
+                <div class="compliment-display">
+                    <span class="compliment-text" id="complimentText">
+                        Psst… you didn’t open this by accident. You genuinely deserve all the love here.
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MEMORIES / TIMELINE -->
+    <section id="memories">
+        <div class="card">
+            <div class="card-header">
+                <div class="section-tag">Royal History</div>
+            </div>
+            <div class="section-title">The Story of Us (A Very Cute Timeline)</div>
+            <p style="margin-top:8px; font-size:0.93rem;">
+                Our kingdom didn’t appear overnight. It started with tiny, silly moments
+                that slowly became the “I never want to lose this” kind of memories.
+            </p>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-label">Chapter I · The First Glimpse</div>
+                    <div class="timeline-text">
+                        The day I first saw you and my brain quietly went:
+                        “Oh. This one. This one is going to be important.”
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-label">Chapter II · Inside Jokes</div>
+                    <div class="timeline-text">
+                        Our chats turned into endless jokes, chaos, and random stories.
+                        That’s when “just talking” started feeling suspiciously like home.
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-label">Chapter III · Safe Place</div>
+                    <div class="timeline-text">
+                        One day I realised: I tell you things I don’t tell anyone else.
+                        That’s when I knew you were not just special — you were mine.
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-label">Chapter IV · Our Kingdom</div>
+                    <div class="timeline-text">
+                        And now, here we are. Still choosing each other, still laughing,
+                        still building this tiny kingdom that belongs only to us.
+                    </div>
+                </div>
+            </div>
+
+            <p style="margin-top:10px; font-size:0.9rem; color:var(--text-muted);">
+                (You’re allowed to demand a new chapter anytime we make another cute memory.
+                This story is very much “to be continued…”)
+            </p>
+        </div>
+    </section>
+
+    <!-- ROYAL GAMES / SECRETS -->
+    <section id="games">
+        <div class="card">
+            <div class="card-header">
+                <div class="section-tag">Royal Games</div>
+            </div>
+            <div class="section-title">Collect The Royal Jewels, My Queen</div>
+            <p style="margin-top:8px; font-size:0.93rem;">
+                These gems hide little pieces of how I feel about you.
+                Tap to collect them — when you’ve found all three,
+                a secret royal message will appear. No cheating.
+            </p>
+
+            <div class="gems-row">
+                <div class="gem" data-gem="1">
+                    <div class="gem-icon">💎</div>
+                    <div class="gem-label">Royal Beauty</div>
+                </div>
+                <div class="gem" data-gem="2">
+                    <div class="gem-icon">💜</div>
+                    <div class="gem-label">Royal Soul</div>
+                </div>
+                <div class="gem" data-gem="3">
+                    <div class="gem-icon">🌟</div>
+                    <div class="gem-label">Royal Chaos</div>
+                </div>
+            </div>
+
+            <div class="secret-message" id="secretMessage">
+                <strong>Secret Decree from the Royal Court:</strong>
+                <p style="margin-top:6px;">
+                    No matter how your day goes, no matter how messy life feels,
+                    you are never “too much” or “not enough” for me.
+                </p>
+                <p style="margin-top:6px;">
+                    You are my favourite person, my safe place, and my happiest decision.
+                    In this lifetime (and all the weird parallel universe ones),
+                    I will always, always choose you, Puchki. 👑
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        Crafted with too many thoughts of you and not enough sleep by
+        <span>[your chuchu😘]</span> · For one person only: <span>Queen Puchki</span>.
+    </footer>
+</div>
+
+<script>
+    // Compliment generator
+    const compliments = [
+        "If you could see yourself the way I see you, you’d never doubt your own magic again.",
+        "Your smile is illegal. I’m pretty sure it breaks at least three laws of physics.",
+        "Some people light up a room. You light up my whole universe, casually.",
+        "You’re not just beautiful. You’re the kind of beautiful that feels like home.",
+        "You make ordinary days feel like festivals and boring hours feel like adventures.",
+        "Of all the people on this planet, my heart chose you and it’s very, very proud of that choice.",
+        "Your ‘I’m trying to be serious but I’m actually adorable’ face is my favourite thing.",
+        "You are my comfort place, my softest thought, and my favourite notification.",
+        "Even when you doubt yourself, I’m here silently screaming: ‘Look at her. She’s everything.’",
+        "If I wrote down every reason I love you, this website would crash from the length."
+    ];
+
+    const complimentBtn = document.getElementById('complimentBtn');
+    const complimentText = document.getElementById('complimentText');
+
+    complimentBtn.addEventListener('click', () => {
+        const randomIndex = Math.floor(Math.random() * compliments.length);
+        complimentText.textContent = compliments[randomIndex];
+    });
+
+    // Gems / secret message
+    const gems = document.querySelectorAll('.gem');
+    const secretMessage = document.getElementById('secretMessage');
+    let gemsFound = 0;
+
+    gems.forEach(gem => {
+        gem.addEventListener('click', () => {
+            if (!gem.classList.contains('found')) {
+                gem.classList.add('found');
+                gemsFound++;
+
+                // Small bounce effect
+                gem.style.transform = 'translateY(-4px) scale(1.05)';
+                setTimeout(() => {
+                    gem.style.transform = 'translateY(-3px) scale(1.02)';
+                }, 160);
+
+                if (gemsFound === gems.length) {
+                    secretMessage.classList.add('visible');
+                }
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
